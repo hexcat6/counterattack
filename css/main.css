@@ -1,0 +1,16 @@
+@font-face {
+    font-family: goosefoot;
+    src: url(../font/goosefoot.ttf) format('truetype');
+}
+
+canvas {
+    width: 500px;
+    height: 500px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+body {
+    background-color: #000000;
+    margin: 0px;
+}

@@ -1,2 +1,2 @@
-# gmtk 2026
+game play ideas go here:
 
