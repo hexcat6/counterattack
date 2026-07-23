@@ -1,7 +1,7 @@
 class player extends spritestack {
-    // x, y, width, height, depth, angle, imageCount, name
-    constructor(x, y, z, w, h, d, angle, imageCount, name) {
-        super(imageCount, name);
+    // x, y, width, height, depth, angle, name, sideLength
+    constructor(x, y, z, w, h, d, angle, name, sideLength) {
+        super(name, sideLength);
         this.x = x;this.vx = 0;this.ax = 0;
         this.y = y;this.vy = 0;this.ay = 0;
         this.z = z;this.vz = 0;this.az = 0;
@@ -91,9 +91,9 @@ class player extends spritestack {
             this.az = 0;// Reset vertical velocity if grounded
         }
         if (input.includes(" ") && grounded) {
-            let jump = new sound("jump", "global");
-            jump.setVolume(0.1);
-            jump.play();
+            // let jump = new sound("jump", "global");
+            // jump.setVolume(0.1);
+            // jump.play();
             this.az += 1.5; // Jump only if grounded
         }
         
@@ -152,9 +152,9 @@ class player extends spritestack {
         // 50 is the center of the canvas
         // -12 is one block down
         // 180 is the angle to face the player away from the camera
-        super.draw(ctx, 50, 50, -12, (this.aangle*25));
+        super.draw(ctx, 50, 37.5, -12, (this.aangle*25));
         ctx.save();
-        ctx.translate(50, 50-12); // Center the player on the canvas
+        ctx.translate(50, 37.5-12); // Center the player on the canvas
         ctx.fillStyle = "#2e222f";
         ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
@@ -174,7 +174,7 @@ class player extends spritestack {
         if (this.attackCooldown <= 0) {
             this.attackCooldown = 30; // Reset cooldown
             this.slashParticle = new slash(this.x, this.y, this.z+1, angle+this.angle, -1);
-            new sound("hit", "local", false, this.x, this.y, this.z).play();
+            // new sound("hit", "local", false, this.x, this.y, this.z).play();
         }
     }
 

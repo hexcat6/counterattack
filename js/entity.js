@@ -1,8 +1,8 @@
 var entities = [];
 
 class entity extends spritestack {
-    constructor(name, imageCount, x, y, z, w, h, d, angle) {
-        super(imageCount, name);
+    constructor(name, sideLength, x, y, z, w, h, d, angle) {
+        super(name, sideLength);
         this.x = x;this.w = w;
         this.y = y;this.h = h;
         this.z = z;this.d = d;

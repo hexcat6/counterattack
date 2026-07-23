@@ -5,17 +5,7 @@ class world {
         this.height = world[0].length;
         this.width = world[0][0].length;
         this.angle = 0;
-        this.dirt = new spritestack(12, "dirt");// d
-        this.grass = new spritestack(12, "grass");// g
-        this.bars = new spritestack(12, "bars");// b
-        this.bookshelf = new spritestack(12, "bookshelf");// f
-        this.plank = new spritestack(12, "plank");// p
-        this.plank2 = new spritestack(12, "plank2");// l
-        this.stonebrick = new spritestack(12, "stonebrick");// s
-        this.stonetile = new spritestack(12, "stonetile");// t
-        this.muddy = new spritestack(12, "muddy");// m
-        this.gold = new spritestack(12, "gold"); // u
-        this.carpet = new spritestack(12, "carpet"); // c
+        this.tile = new spritestack("tile2", 16);// t
     }
 
     getBlock(x, y, z) {
@@ -44,11 +34,11 @@ class world {
 
     draw(ctx, player, entities, particles) {
         this.angle = -player.angle; // Use player's angle for rendering
-        const blockSize = 12;// voxel size in pixels
+        const blockSize = 16;// voxel size in pixels
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tslpfbdgmuc", 8).forEach(voxel => {
+        this.area(player, "t", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -85,7 +75,7 @@ class world {
 
         ctx.save();
         pos = this.toScreenCoordinate(i, j, player.x, player.y);
-        ctx.translate(50-pos.x, 50+blockSize-pos.y+player.z*blockSize);// 50 is the center of the canvas
+        ctx.translate(50-pos.x, 37.5+blockSize-pos.y+player.z*blockSize);// 50 is the center of the canvas
         
         const playerIndex = voxels.findIndex(voxel => voxel.type == "player");
         
@@ -103,33 +93,13 @@ class world {
             }
 
             switch (voxel.type) {
-                case "d":
-                    this.dirt.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "g":
-                    this.grass.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "b":
-                    this.bars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "f":
-                    this.bookshelf.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "p":
-                    this.plank.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "l":
-                    this.plank2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "s":
-                    this.stonebrick.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "t":
-                    this.stonetile.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "m":
-                    this.muddy.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "u":
-                    this.gold.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "c":
-                    this.carpet.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                    this.tile.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "player":
                     ctx.restore();
                     player.draw(ctx);
                     ctx.save();
-                    ctx.translate(50-pos.x, 50+blockSize-pos.y+player.z*blockSize);break;
+                    ctx.translate(50-pos.x, 37.5+blockSize-pos.y+player.z*blockSize);break;
                 case "particle":
                     particleSystem.draw(ctx, voxel.colour, voxel.x, voxel.y, voxel.z);break;
                 case "entity":

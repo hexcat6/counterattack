@@ -4,8 +4,8 @@
 }
 
 canvas {
-    width: 500px;
-    height: 500px;
+    width: 400px;
+    height: 300px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }

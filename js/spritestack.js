@@ -1,8 +1,12 @@
 class spritestack {
     constructor(name, sideLength) {
         this.name = name;
+        this.image = new Image();
+        this.image.src = `./img/${this.name}.png`
         this.sideLength = sideLength;
-        this.image = new Image().src = `./img/${this.name}/${i}.png`;
+        if (sideLength == undefined) {
+            this.sideLength = Math.min(this.image.width, this.image.height);
+        }
     }
 
     draw(ctx, x, y, z, angle, opacity=1) {
@@ -11,7 +15,7 @@ class spritestack {
             // drawing horizontally
             for (let i = 0; i < this.image.width/this.sideLength; i++) {
                 ctx.save();
-                ctx.translate(x, y-i-z);
+                ctx.translate(x, (y-z)-i);
                 ctx.rotate(angle*Math.PI/180.0);
                 ctx.globalAlpha = opacity;
                 ctx.mozImageSmoothingEnabled = false;
@@ -23,7 +27,7 @@ class spritestack {
             // drawing vertically
             for (let i = 0; i < this.image.height/this.sideLength; i++) {
                 ctx.save();
-                ctx.translate(x, y-i-z);
+                ctx.translate(x, (y-z)-i);
                 ctx.rotate(angle*Math.PI/180.0);
                 ctx.mozImageSmoothingEnabled = false;
                 ctx.imageSmoothingEnabled = false;
