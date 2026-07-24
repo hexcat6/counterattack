@@ -5,7 +5,7 @@ class world {
         this.height = world[0].length;
         this.width = world[0][0].length;
         this.angle = 0;
-        this.tile = new spritestack("tile2", 16);// t
+        this.tile = new spritestack("tile", 16);// t
     }
 
     getBlock(x, y, z) {

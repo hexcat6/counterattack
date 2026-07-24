@@ -6,7 +6,7 @@ font.load().then((font) => {
     ctx.font="16px goosefoot";
 });
 
-const pp = new player(1, 1, 1, 0.9, 0.9, 1.5, 180, "cyborg3", 16);
+const pp = new player(1, 1, 1, 0.9, 0.9, 1.5, 180, "cyborg", 16);
 
 const map = new world(
     [
@@ -33,8 +33,7 @@ window.addEventListener('keydown', (event) => {
             input.unshift(event.key)
         }
     }
-}
-);
+});
 
 window.addEventListener('keyup', (event) => {
     if (event.repeat)
@@ -43,8 +42,7 @@ window.addEventListener('keyup', (event) => {
         var index = input.indexOf(event.key)
         input.splice(index, 1)
     }
-}
-);
+});
 
 canvas.addEventListener('click', (event) => {
     const rect = canvas.getBoundingClientRect();
