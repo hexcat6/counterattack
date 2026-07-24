@@ -18,7 +18,7 @@ const map = new world(
     ]
 );
 
-var rain = new particleSystem("#3d6599", 2000, 0, 0, 5, map.width, map.height, 1, 0, 0, -0.05, 100);
+var rain = new particleSystem("#5996a8", 2000, 0, 0, 5, map.width, map.height, 1, 0, 0, -0.05, 100);
 
 
 

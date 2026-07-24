@@ -152,19 +152,19 @@ class player extends spritestack {
         // 50 is the center of the canvas
         // -12 is one block down
         // 180 is the angle to face the player away from the camera
-        super.draw(ctx, 50, 37.5, -12, (this.aangle*25));
+        super.draw(ctx, 50, 37, -16, (this.aangle*25));
         ctx.save();
-        ctx.translate(50, 37.5-12); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
+        ctx.translate(50, 37-28); // Center the player on the canvas
+        ctx.fillStyle = "#2b2b2b";
         ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
+            ctx.fillStyle = "#1a331d";
         } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
+            ctx.fillStyle = "#387542";
         } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
+            ctx.fillStyle = "#58b86a";
         } else {
-            ctx.fillStyle = "#a9b2a2";
+            ctx.fillStyle = "#7aff95";
         }
         ctx.fillRect(-10, 5, 20 * (this.health / this.maxHealth), 2);// health bar foregound
         ctx.restore();
