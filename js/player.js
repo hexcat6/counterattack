@@ -22,15 +22,19 @@ class player extends spritestack {
         this.health = this.maxHealth;
         this.frameX = 0;
         this.frameY = 0;
-        this.nextFrame = Date.now();
+        this.nextFrameAt = performance.now();
+        this.frameDurations = {};
         this.frames = [// y, x
             [createImage(`./img/${this.name}.png`), createImage(`./img/${this.name}_idle.png`)],//idle animation
             [createImage(`./img/${this.name}_hurt.png`)],// hurt animation
             [createImage(`./img/${this.name}_walk_1.png`), createImage(`./img/${this.name}_walk_2.png`), createImage(`./img/${this.name}_walk_3.png`), createImage(`./img/${this.name}_walk_4.png`), createImage(`./img/${this.name}_walk_5.png`), createImage(`./img/${this.name}_walk_6.png`)],// walk animation
-        ]
+        ];
         this.idle = 0;
         this.hurt = 1;
         this.walk = 2;
+        this.frameDurations[this.idle] = 1000;
+        this.frameDurations[this.hurt] = 500;
+        this.frameDurations[this.walk] = 100;
     }
 
     grounded(voxel) {
@@ -66,10 +70,21 @@ class player extends spritestack {
     }
 
     update(input, world) {
-        var change = 0;
-        if (input.length == 0) {
-            this.frameY = this.idle;
-            change = 1;
+        const now = performance.now();
+        let nextState = this.frameY;
+
+        if (this.frameY === this.hurt && now < this.nextFrameAt) {
+            nextState = this.hurt;
+        } else if (input.includes("w") || input.includes("s")) {
+            nextState = this.walk;
+        } else {
+            nextState = this.idle;
+        }
+
+        if (nextState !== this.frameY) {
+            this.frameY = nextState;
+            this.frameX = 0;
+            this.nextFrameAt = now + this.frameDurations[nextState];
         }
 
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
@@ -92,14 +107,10 @@ class player extends spritestack {
         if (input.includes("w")) {
             this.ax = Math.cos((this.angle-90) * Math.PI / 180.0);
             this.ay = Math.sin((this.angle-90) * Math.PI / 180.0);
-            change = 1;
-            this.frameY = this.walk;
         }
         if (input.includes("s")) {
             this.ay = Math.sin((this.angle+90) * Math.PI / 180.0);
             this.ax = Math.cos((this.angle+90) * Math.PI / 180.0);
-            change = -1;
-            this.frameY = this.walk;
         }
         if (input.includes("e")) {
             this.attack(-90);
@@ -133,7 +144,7 @@ class player extends spritestack {
         this.vy /= 12; // Ground Friction
         this.vz /= 12; // Air Friction
 
-        var voxels = world.area(this, "tslpfbdgmxuc", 3);// voxels in surrounding area
+        var voxels = world.area(this, "tcbxjpl", 3);// voxels in surrounding area
 
         this.x += this.vx * deltaTime;
         voxels.forEach(voxel => {
@@ -174,14 +185,9 @@ class player extends spritestack {
             levelChange();
         }
 
-        if (this.nextFrame < Date.now()) {
-            console.log(change);
-            this.frameX = (this.frameX + change) % this.frames[this.frameY].length;
-            if (this.frameX < 0) {
-                this.frameX = this.frames[this.frameY].length - 1;
-            }
-        } else if(input.length != 0 && this.frameY == this.idle) {
-            this.nextFrame = Date.now();
+        if (now >= this.nextFrameAt) {
+            this.frameX = (this.frameX + 1) % this.frames[this.frameY].length;
+            this.nextFrameAt = now + this.frameDurations[this.frameY];
         }
     }
 
@@ -189,19 +195,8 @@ class player extends spritestack {
         // 50 is the center of the canvas
         // -12 is one block down
         // 180 is the angle to face the player away from the camera
-        if (this.nextFrame < Date.now()) {
-            console.log("update", this.frameY, this.frameX);
-            this.frameX = Math.max(0, Math.min(this.frames[this.frameY].length - 1, this.frameX))
-            super.updateImage(this.frames[this.frameY][this.frameX]);
-            switch (this.frameY) {
-                case this.idle:
-                    this.nextFrame = Date.now() + 1000;
-                    break;
-                case this.walk:
-                    this.nextFrame = Date.now() + 100;
-                    break;
-            }
-        }
+        this.frameX = Math.max(0, Math.min(this.frames[this.frameY].length - 1, this.frameX));
+        super.updateImage(this.frames[this.frameY][this.frameX]);
         super.draw(ctx, 75, 50, -16, (this.aangle*25));
         ctx.save();
         ctx.translate(75, 50-28); // Center the player on the canvas
@@ -234,7 +229,7 @@ class player extends spritestack {
         
         this.frameY = this.hurt;
         this.frameX = 0;
-        this.nextFrame = Date.now() + 500;// 0.5s
+        this.nextFrameAt = performance.now() + this.frameDurations[this.hurt];
     }
 
     isDead() {
