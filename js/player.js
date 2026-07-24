@@ -1,3 +1,9 @@
+function createImage(url) {
+    var img = new Image();
+    img.src = url;
+    return img;
+}
+
 class player extends spritestack {
     // x, y, width, height, depth, angle, name, sideLength
     constructor(x, y, z, w, h, d, angle, name, sideLength) {
@@ -14,6 +20,17 @@ class player extends spritestack {
         this.attackCooldown = 0;
         this.maxHealth = 300;
         this.health = this.maxHealth;
+        this.frameX = 0;
+        this.frameY = 0;
+        this.nextFrame = Date.now();
+        this.frames = [// y, x
+            [createImage(`./img/${this.name}.png`), createImage(`./img/${this.name}_idle.png`)],//idle animation
+            [createImage(`./img/${this.name}_hurt.png`)],// hurt animation
+            [createImage(`./img/${this.name}_walk_1.png`), createImage(`./img/${this.name}_walk_2.png`), createImage(`./img/${this.name}_walk_3.png`), createImage(`./img/${this.name}_walk_4.png`), createImage(`./img/${this.name}_walk_5.png`), createImage(`./img/${this.name}_walk_6.png`)],// walk animation
+        ]
+        this.idle = 0;
+        this.hurt = 1;
+        this.walk = 2;
     }
 
     grounded(voxel) {
@@ -49,6 +66,12 @@ class player extends spritestack {
     }
 
     update(input, world) {
+        var change = 0;
+        if (input.length == 0) {
+            this.frameY = this.idle;
+            change = 1;
+        }
+
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         if (this.slashParticle) {
             this.slashParticle.update();
@@ -69,13 +92,17 @@ class player extends spritestack {
         if (input.includes("w")) {
             this.ax = Math.cos((this.angle-90) * Math.PI / 180.0);
             this.ay = Math.sin((this.angle-90) * Math.PI / 180.0);
+            change = 1;
+            this.frameY = this.walk;
         }
         if (input.includes("s")) {
             this.ay = Math.sin((this.angle+90) * Math.PI / 180.0);
             this.ax = Math.cos((this.angle+90) * Math.PI / 180.0);
+            change = -1;
+            this.frameY = this.walk;
         }
         if (input.includes("e")) {
-            this.attack(-90)
+            this.attack(-90);
         }
 
         let grounded = false;
@@ -146,15 +173,38 @@ class player extends spritestack {
         if(this.health <= 0) {
             levelChange();
         }
+
+        if (this.nextFrame < Date.now()) {
+            console.log(change);
+            this.frameX = (this.frameX + change) % this.frames[this.frameY].length;
+            if (this.frameX < 0) {
+                this.frameX = this.frames[this.frameY].length - 1;
+            }
+        } else if(input.length != 0 && this.frameY == this.idle) {
+            this.nextFrame = Date.now();
+        }
     }
 
     draw(ctx) {
         // 50 is the center of the canvas
         // -12 is one block down
         // 180 is the angle to face the player away from the camera
-        super.draw(ctx, 50, 37, -16, (this.aangle*25));
+        if (this.nextFrame < Date.now()) {
+            console.log("update", this.frameY, this.frameX);
+            this.frameX = Math.max(0, Math.min(this.frames[this.frameY].length - 1, this.frameX))
+            super.updateImage(this.frames[this.frameY][this.frameX]);
+            switch (this.frameY) {
+                case this.idle:
+                    this.nextFrame = Date.now() + 1000;
+                    break;
+                case this.walk:
+                    this.nextFrame = Date.now() + 100;
+                    break;
+            }
+        }
+        super.draw(ctx, 75, 50, -16, (this.aangle*25));
         ctx.save();
-        ctx.translate(50, 37-28); // Center the player on the canvas
+        ctx.translate(75, 50-28); // Center the player on the canvas
         ctx.fillStyle = "#2b2b2b";
         ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
@@ -181,6 +231,10 @@ class player extends spritestack {
     takeDamage(damage) {
         this.health += damage;
         this.health = Math.max(0, this.health);
+        
+        this.frameY = this.hurt;
+        this.frameX = 0;
+        this.nextFrame = Date.now() + 500;// 0.5s
     }
 
     isDead() {

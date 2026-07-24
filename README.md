@@ -29,7 +29,7 @@ atatck by helo:
 - EMP Pulse, charges and fires around where teh character is on trigger, not where they originally pressed 
 
 spritestacks tasks:
-cyborg: idle 2, walk 6, jump 3, hurt 1, attack 1, dash 1
+cyborg: idle 2, walk 6, jump 3, hurt 1, attack 1, dash 1, death 2
 clones: walk, attack , hurt
 miniboss 1 (scientist): walk, attack, hurt 
 miniboss 2 (marine or general): walk, attack, hurt

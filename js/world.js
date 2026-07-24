@@ -6,6 +6,13 @@ class world {
         this.width = world[0][0].length;
         this.angle = 0;
         this.tile = new spritestack("tile", 16);// t
+        this.cabinet = new spritestack("cabinet", 16);// c
+        this.bricks = new spritestack("bricks", 16);// b
+        this.box = new spritestack("box", 16);// x
+        this.bars = new spritestack("bars", 16);// j
+        this.pipe = new spritestack("pipe", 16);// p
+        this.plant = new spritestack("plant", 16);// l
+        
     }
 
     getBlock(x, y, z) {
@@ -38,7 +45,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "t", 8).forEach(voxel => {
+        this.area(player, "tcbxjpl", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -75,7 +82,7 @@ class world {
 
         ctx.save();
         pos = this.toScreenCoordinate(i, j, player.x, player.y);
-        ctx.translate(50-pos.x, 37.5+blockSize-pos.y+player.z*blockSize);// 50 is the center of the canvas
+        ctx.translate(75-pos.x, 50+blockSize-pos.y+player.z*blockSize);// 50 is the center of the canvas
         
         const playerIndex = voxels.findIndex(voxel => voxel.type == "player");
         
@@ -95,11 +102,23 @@ class world {
             switch (voxel.type) {
                 case "t":
                     this.tile.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "c":
+                    this.cabinet.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "b":
+                    this.bricks.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "x":
+                    this.box.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "j":
+                    this.bars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "p":
+                    this.pipe.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "l":
+                    this.plant.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "player":
                     ctx.restore();
                     player.draw(ctx);
                     ctx.save();
-                    ctx.translate(50-pos.x, 37.5+blockSize-pos.y+player.z*blockSize);break;
+                    ctx.translate(75-pos.x, 50+blockSize-pos.y+player.z*blockSize);break;
                 case "particle":
                     particleSystem.draw(ctx, voxel.colour, voxel.x, voxel.y, voxel.z);break;
                 case "entity":
