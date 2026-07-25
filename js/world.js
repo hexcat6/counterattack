@@ -10,6 +10,7 @@ class world {
         this.bricks = new spritestack("bricks", 16);// b
         this.box = new spritestack("box", 16);// x
         this.bars = new spritestack("bars", 16);// j
+        this.rotatedbars = new spritestack("rotatedbars", 16);// r < This throws error i think \_(o_O)_/
         this.pipe = new spritestack("pipe", 16);// p
         this.plant = new spritestack("plant", 16);// l
         
@@ -45,7 +46,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tcbxjpl", 8).forEach(voxel => {
+        this.area(player, "tcbxjrpl", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
