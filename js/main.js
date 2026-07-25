@@ -789,7 +789,7 @@ const levels = [level1, level2, level3, level4, level5];
 
 
 var input = [];
-const key = ["w", "a", "s", "d", " ", "e", "f"];
+const key = ["w", "a", "s", "d", " ", "e", "f", "q"];
 
 window.addEventListener('keydown', (event) => {
     if (event.repeat)

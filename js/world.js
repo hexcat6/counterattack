@@ -46,7 +46,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tcbxjrpl", 8).forEach(voxel => {
+        this.area(player, "tcbxjrpl", 6).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -95,11 +95,11 @@ class world {
                 if (voxel.z >= player.z) {
                     const distance = Math.sqrt((player.x - voxel.x)**2 + ((player.y+player.z) - (voxel.y+voxel.z))**2);
                     if (distance < 100) {
-                        opacity = 0.05;
+                        opacity = 0.1;
                     }
                 }
             }
-
+            // console.log(opacity)
             switch (voxel.type) {
                 case "t":
                     this.tile.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;

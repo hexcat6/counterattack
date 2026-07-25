@@ -29,6 +29,7 @@ class spritestack {
                 ctx.save();
                 ctx.translate(x, (y-z)-i);
                 ctx.rotate(angle*Math.PI/180.0);
+                ctx.globalAlpha = opacity;
                 ctx.mozImageSmoothingEnabled = false;
                 ctx.imageSmoothingEnabled = false;
                 ctx.drawImage(this.image, 0, i*this.sideLength, this.sideLength, this.sideLength, -(this.sideLength/2), -(this.sideLength/2), this.sideLength, this.sideLength);

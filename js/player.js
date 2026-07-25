@@ -18,6 +18,7 @@ class player extends spritestack {
         this.aangle = 0;// angle acceleration
         this.slashParticle = null;
         this.attackCooldown = 0;
+        this.dashCooldown = 0;
         this.maxHealth = 300;
         this.health = this.maxHealth;
         this.frameX = 0;
@@ -28,13 +29,25 @@ class player extends spritestack {
             [createImage(`./img/${this.name}.png`), createImage(`./img/${this.name}_idle.png`)],//idle animation
             [createImage(`./img/${this.name}_hurt.png`)],// hurt animation
             [createImage(`./img/${this.name}_walk_1.png`), createImage(`./img/${this.name}_walk_2.png`), createImage(`./img/${this.name}_walk_3.png`), createImage(`./img/${this.name}_walk_4.png`), createImage(`./img/${this.name}_walk_5.png`), createImage(`./img/${this.name}_walk_6.png`)],// walk animation
+            [createImage(`./img/${this.name}_jump_1.png`), createImage(`./img/${this.name}_jump_2.png`), createImage(`./img/${this.name}_jump_3.png`)],// jump animation
+            [createImage(`./img/${this.name}_dash.png`)],// dash frame
+            [createImage(`./img/${this.name}_attack.png`)],// attack frame
+            [createImage(`./img/${this.name}_death.png`)]// death frame
         ];
         this.idle = 0;
         this.hurt = 1;
         this.walk = 2;
+        this.jump = 3;
+        this.dash = 4;
+        this.attacker = 5;
+        this.death = 6; 
         this.frameDurations[this.idle] = 1000;
         this.frameDurations[this.hurt] = 500;
         this.frameDurations[this.walk] = 100;
+        this.frameDurations[this.jump] = 200;
+        this.frameDurations[this.dash] = 500;
+        this.frameDurations[this.attacker] = 200;
+        this.frameDurations[this.death] = 1000;
     }
 
     grounded(voxel) {
@@ -75,6 +88,8 @@ class player extends spritestack {
 
         if (this.frameY === this.hurt && now < this.nextFrameAt) {
             nextState = this.hurt;
+        } else if (input.includes(" ") || this.az) {
+            nextState = this.jump;
         } else if (input.includes("w") || input.includes("s")) {
             nextState = this.walk;
         } else {
@@ -88,6 +103,7 @@ class player extends spritestack {
         }
 
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
+        this.dashCooldown = Math.max(0, this.dashCooldown - deltaTime);
         if (this.slashParticle) {
             this.slashParticle.update();
             if (this.slashParticle.particles.length === 0) {
@@ -114,6 +130,13 @@ class player extends spritestack {
         }
         if (input.includes("e")) {
             this.attack(-90);
+        }
+        if (input.includes("q") && this.dashCooldown <= 0) {
+            this.ax *= 2;
+            this.ay *= 2;
+            this.dashCooldown = 60;
+            this.nextState = this.dash;
+            this.nextFrameAt = 
         }
 
         let grounded = false;
