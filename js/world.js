@@ -10,10 +10,23 @@ class world {
         this.bricks = new spritestack("bricks", 16);// b
         this.box = new spritestack("box", 16);// x
         this.bars = new spritestack("bars", 16);// j
-        this.rotatedbars = new spritestack("rotatedbars", 16);// r < This throws error i think \_(o_O)_/
+        this.rotatedbars = new spritestack("rotatedbars", 16);// J
         this.pipe = new spritestack("pipe", 16);// p
         this.plant = new spritestack("plant", 16);// l
-        
+        this.door1 = new spritestack("door1", 16);// d1
+        this.door2 = new spritestack("door2", 16);// d2
+        this.door3 = new spritestack("door3", 16);// d3
+        this.door4 = new spritestack("door4", 16);// d4
+        this.table1 = new spritestack("table1", 16)// t1
+        this.table2 = new spritestack("table2", 16)// t2
+        this.table3 = new spritestack("table3", 16)// t3
+        this.table4 = new spritestack("table4", 16)// t4
+        this.table5 = new spritestack("table5", 16)// t5
+        this.table6 = new spritestack("table6", 16)// t6
+        this.table7 = new spritestack("table7", 16)// t7
+        this.table8 = new spritestack("table8", 16)// t8
+        this.table9 = new spritestack("table9", 16)// t9
+       
     }
 
     getBlock(x, y, z) {
@@ -46,7 +59,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tcbxjrpl", 8).forEach(voxel => {
+        this.area(player, "tcbxjJpld1d2d3d4t1t2t3t4t5t6t7t8t9", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -110,11 +123,39 @@ class world {
                 case "x":
                     this.box.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "j":
-                    this.bars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                    this.bars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "J":
+                    this.rotatedbars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "p":
                     this.pipe.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "l":
                     this.plant.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "d1":
+                    this.door1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "d2":
+                    this.door2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "d3":
+                    this.door3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "d4":
+                    this.door4.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "t1":
+                    this.table1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "t2":
+                    this.table2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "t3":
+                    this.table3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t4":
+                    this.table4.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t5":
+                    this.table5.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t6":
+                    this.table6.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t7":
+                    this.table7.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t8":
+                    this.table8.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "t9":
+                    this.table9.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "player":
                     ctx.restore();
                     player.draw(ctx);
