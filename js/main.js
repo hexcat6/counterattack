@@ -669,14 +669,14 @@ function level4Enemies() {
     new mutant(30, 7, 1);
     new clone(28, 9, 1);
 }
+var gameWon = false;
 function BossFight() {
     console.log("bossFight = " + bossFight);
     if (bossFight == false) {
         new count(30, 20, 2);
         bossFight = true;
         console.log("Boss Fight");
-    }
-    else if (bossFight == true) {
+    } else if (bossFight == true) {
         gameWon = true;
         console.log("You win!");
     }
@@ -753,6 +753,7 @@ function levelChange() {
 
 function update() {
 
+<<<<<<< Updated upstream
     if (gameWon = true) {
         // u win idk figure this bit out
     }
@@ -768,6 +769,8 @@ function update() {
         hangar.play();
     }*/
 
+=======
+>>>>>>> Stashed changes
     //console.log(Math.floor(pp.x), Math.floor(pp.y), Math.floor(pp.z));
     //console.log(Math.floor(clone.x), Math.floor(clone.y), Math.floor(clone.z));
 
@@ -823,8 +826,18 @@ function draw() {
 }
 
 function gameover() {
-
-    return false;
+    var over = false;
+    if (gameWon) {
+        screen = "win";
+        over = true;
+        menu(ctx);
+    }
+    if (pp.isDead()) {
+        screen = "death";
+        over = true;
+        menu(ctx);
+    }
+    return over;
 }
 
 function loop() {

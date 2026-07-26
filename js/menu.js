@@ -51,15 +51,22 @@ function reset() {
 
 function menu(ctx) {
     if (screen !== "game") {
+        const background = new Image();
         if (screen === "start") {
             const playButton = document.getElementById('play');
             playButton.style.display = 'flex'; // Hide the play button
-        } else {
+            background.src = `./img/title.png`;
+        } else if (screen === "death") {
             const resetButton = document.getElementById('reset');
             resetButton.style.display = 'flex'; // Show the reset button
+            background.src = `./img/death.png`;
+        } else if (screen === "win") {
+            const resetButton = document.getElementById('reset');
+            resetButton.style.display = 'flex'; // Show the reset button
+            ctx.fillStyle = "#101e21";
+            ctx.fillRect(0, 0, 150, 100);
+            background.src = `./img/countdown.png`;
         }
-        const background = new Image();
-        background.src = `./img/title.png`;
         background.onload = function() {
             ctx.drawImage(background, 0, 0, 150, 100);
         };
