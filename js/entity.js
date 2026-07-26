@@ -851,5 +851,8 @@ class count extends clone {
             img.src = `./img/${this.name}/${i}.png`;
             this.images[i] = img;
         }
+        if (this.health = 0) {
+            gameWon = true;
+        }
     }
 }

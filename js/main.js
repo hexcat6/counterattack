@@ -6,7 +6,7 @@ font.load().then((font) => {
     ctx.font="16px goosefoot";
 });
 
-const pp = new player(1, 1, 1, 0.9, 0.9, 1.5, 180, "cyborg", 16);
+const pp = new player(3, 3, 1, 0.9, 0.9, 1.5, 180, "cyborg", 16);
 
 // Make base/mid/top wall feature so it looks less ugly
 var level1 = new world(
@@ -623,37 +623,58 @@ var level4 = new world( //50-> x 30^
     ]
 );
 
-var level = 1;
+var level = 0;
 const levels = [level1, level2, level3, level4];
+
 // var rain = new particleSystem("#5996a8", 2000, 0, 0, 5, levels[level].width, levels[level].height, 1, 0, 0, -0.05, 100);
 
 
-
 function level1Enemies() {
-    new clone(10, 16, 2);
-    new clone(22, 4, 2);
-    new clone(34, 4, 2);
-    new clone(40, 10, 2);
-    new clone(28, 20, 2);
-    new scientist(32, 29, 2);
-    new scientist(35, 29, 2);
+    new clone(10, 16, 1);
+    new clone(22, 4, 1);
+    new clone(34, 4, 1);
+    new clone(40, 10, 1);
+    new clone(28, 20, 1);
+    new scientist(32, 29, 1);
+    new scientist(35, 29, 1);
 }
 function level2Enemies() {
-    new scientist(12, 12, 2);
+    new scientist(12, 12, 1);
+    new scientist(3, 15, 1);
+    new scientist(9, 16, 1);
+    new general(9, 29, 1);
+    new scientist(6, 26, 1);
+    new scientist(9, 26, 1);
 }
 function level3Enemies() {
-
-
+    new clone(7, 2, 1);
+    new general(9, 8, 1);
+    new clone(13, 2, 1);
+    new clone(13, 7, 1);
+    new clone(18, 5, 1);
+    new mutant(25, 5, 1);
+    new mutant(31, 2, 1);
+    new mutant(31, 7, 1);
 }
 function level4Enemies() {
-
-
+    new clone(9, 8, 1);
+    new clone(15, 8, 1);
+    new mutant(17, 7, 1);
+    new clone(21, 8, 1);
+    new clone(21, 9, 1);
+    new scientist(19, 18, 1);
+    new scientist(21, 18, 1);
+    new scientist(20, 20, 1);
+    new mutant(34, 7, 1);
+    new mutant(32, 5, 1);
+    new mutant(30, 7, 1);
+    new clone(28, 9, 1);
 }
 function BossFight() {
-    new count(2, 2, 2);
+    new count(30, 20, 2);
 }
 
-level2Enemies();
+level1Enemies();
 
 var input = [];
 const key = ["w", "a", "s", "d", " ", "e", "f", "q"];
@@ -684,18 +705,40 @@ canvas.addEventListener('click', (event) => {
     const angle = Math.atan2((y - canvas.height / 2), (x - canvas.width / 2)) * 180 / Math.PI;
 });
 
-/*function levelChange() {
+function levelChange() {
     entities = [];
-    if (level == 0) { level1Enemies() }
-    if (level == 1) { level2Enemies() }
-    if (level == 2) { level3Enemies() }
-    if (level == 3) { level4Enemies() }
-    pp.x = 2;
-    pp.y = 2;
-    pp.z = 1;
+    if (level == 0) {
+        level1Enemies();
+        pp.x = 3;
+        pp.y = 3;
+        pp.z = 1;
+    }
+    if (level == 1) {
+        level2Enemies();
+        pp.x = 9;
+        pp.y = 2;
+        pp.z = 1;
+    }
+    if (level == 2) {
+        level3Enemies();
+        pp.x = 2;
+        pp.y = 4;
+        pp.z = 1;
+    }
+    if (level == 3) {
+        level4Enemies();
+        pp.x = 3;
+        pp.y = 16;
+        pp.z = 1;
+    }
+    
 }
-*/
+
 function update() {
+
+    if (gameWon = true) {
+        // u win idk figure this bit out
+    }
 
     if (entities.length == 0) {
         if (level != 3) {

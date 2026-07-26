@@ -36,7 +36,7 @@
               "RelativeDocumentMoniker": "main.js",
               "ToolTip": "C:\\Users\\someg\\OneDrive\\Documents\\GitHub\\Game-Jam\\gmtk-2026\\js\\main.js",
               "RelativeToolTip": "main.js",
-              "ViewState": "AgIAALMAAAAAAAAAAAAAAHYCAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAIYCAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-24T08:24:00.006Z",
               "EditorCaption": ""
@@ -49,7 +49,7 @@
               "RelativeDocumentMoniker": "player.js",
               "ToolTip": "C:\\Users\\someg\\OneDrive\\Documents\\GitHub\\Game-Jam\\gmtk-2026\\js\\player.js",
               "RelativeToolTip": "player.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABiAAAAAAAAAA==",
+              "ViewState": "AgIAAPkAAAAAAAAAAAAAAKkAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-23T10:21:24.977Z",
               "EditorCaption": ""
@@ -62,32 +62,11 @@
               "RelativeDocumentMoniker": "entity.js",
               "ToolTip": "C:\\Users\\someg\\OneDrive\\Documents\\GitHub\\Game-Jam\\gmtk-2026\\js\\entity.js",
               "RelativeToolTip": "entity.js",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAgwIkBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAEoDAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-23T10:19:45.655Z",
               "EditorCaption": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "Orientation": 0,
-      "VerticalTabListWidth": 256,
-      "FloatingWindowState": {
-        "Id": "56970995-8a21-492a-a4a1-b339dd21a570",
-        "Display": 1,
-        "X": -5,
-        "Y": 1,
-        "Width": 2570,
-        "Height": 1395,
-        "WindowState": 2
-      },
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
+            },
             {
               "$type": "Document",
               "DocumentIndex": 3,
