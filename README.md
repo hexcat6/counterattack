@@ -37,7 +37,7 @@ miniboss 3 (mutant clone): walk, attack, hurt
 The count: idle, walk, hurt, attacks
 
 
-enemies attack
+enemies attack ✓
 menu/title cards
 upload
 fix anything you can before time out

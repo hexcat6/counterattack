@@ -825,4 +825,4 @@ function loop() {
     draw();
     window.requestAnimationFrame(loop);
 }
-loop();
+menu(ctx);
