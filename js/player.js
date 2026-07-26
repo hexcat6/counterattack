@@ -196,7 +196,7 @@ class player extends spritestack {
         this.vy /= 12; // Ground Friction
         this.vz /= 12; // Air Friction
 
-        var voxels = world.area(this, "tcbxjJpldABCD123456789", 3);// voxels in surrounding area
+        var voxels = world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw", 3);// voxels in surrounding area
 
         if (!this.dead) {
             this.x += this.vx * deltaTime;
