@@ -6,27 +6,54 @@ class world {
         this.width = world[0][0].length;
         this.angle = 0;
         this.tile = new spritestack("tile", 16);// t
-        this.cabinet = new spritestack("cabinet", 16);// c
         this.bricks = new spritestack("bricks", 16);// b
         this.box = new spritestack("box", 16);// x
         this.bars = new spritestack("bars", 16);// j
         this.rotatedbars = new spritestack("rotatedbars", 16);// J
         this.pipe = new spritestack("pipe", 16);// p
-        this.plant = new spritestack("plant", 16);// l
-        this.door1 = new spritestack("door1", 16);// d1 A
-        this.door2 = new spritestack("door2", 16);// d2 B
-        this.door3 = new spritestack("door3", 16);// d3 C
-        this.door4 = new spritestack("door4", 16);// d4 D
-        this.table1 = new spritestack("table1", 16)// t1 1
-        this.table2 = new spritestack("table2", 16)// t2 2
-        this.table3 = new spritestack("table3", 16)// t3 3
-        this.table4 = new spritestack("table4", 16)// t4 4
-        this.table5 = new spritestack("table5", 16)// t5 5
-        this.table6 = new spritestack("table6", 16)// t6 6
-        this.table7 = new spritestack("table7", 16)// t7 7
-        this.table8 = new spritestack("table8", 16)// t8 8
-        this.table9 = new spritestack("table9", 16)// t9 9
-       
+        this.door1 = new spritestack("door1", 16);// A
+        this.door2 = new spritestack("door2", 16);// B
+        this.door3 = new spritestack("door3", 16);// C
+        this.door4 = new spritestack("door4", 16);// D
+        this.Rdoor1 = new spritestack("Rdoor1", 16);// *
+        this.Rdoor2 = new spritestack("Rdoor2", 16);// (
+        this.Rdoor3 = new spritestack("Rdoor3", 16);// )
+        this.Rdoor4 = new spritestack("Rdoor4", 16);// _
+        this.table1 = new spritestack("table1", 16)// 1
+        this.table2 = new spritestack("table2", 16)// 2
+        this.table3 = new spritestack("table3", 16)// 3
+        this.table4 = new spritestack("table4", 16)// 4
+        this.table5 = new spritestack("table5", 16)// 5
+        this.table6 = new spritestack("table6", 16)// 6
+        this.table7 = new spritestack("table7", 16)// 7
+        this.table8 = new spritestack("table8", 16)// 8
+        this.table9 = new spritestack("table9", 16)// 9       
+        this.controlpanel1 = new spritestack("controlpanel1", 16)// c   
+        this.controlpanel2 = new spritestack("controlpanel2", 16)// d   
+        this.controlpanel3 = new spritestack("controlpanel3", 16)// i   
+        this.controlpanel4 = new spritestack("controlpanel4", 16)// f   
+        this.screen1 = new spritestack("screen1", 16)// s
+        this.screen2 = new spritestack("screen2", 16)// S
+        this.screen3 = new spritestack("screen3", 16)// T
+        this.mesh = new spritestack("mesh", 16)// m
+        this.LineWall = new spritestack("LineWall", 16)// w
+
+        // Spaceship
+        this.Exhaust = new spritestack("Exhaust", 16)// `
+        this.ExhaustLeft = new spritestack("ExhaustLeft", 16)// l
+        this.ExhaustRight = new spritestack("ExhaustRight", 16)// r
+        this.ExhaustTop = new spritestack("ExhaustTop", 16)// R
+        this.GlassBlock = new spritestack("GlassBlock", 16)// g
+        this.GlassCorner = new spritestack("GlassCorner", 16)// G
+        this.HullBlockBottom = new spritestack("HullBlockBottom", 16)// !
+        this.HullBlockLeft = new spritestack("HullBlockLeft", 16)// @
+        this.HullBlockRight = new spritestack("HullBlockRight", 16)// #
+        this.HullLightLeft = new spritestack("HullLightLeft", 16)// $
+        this.HullLightRight = new spritestack("HullLightRight", 16)// %
+        this.HullStairsBottom = new spritestack("HullStairsBottom", 16)// ^
+        this.HullStairsTop = new spritestack("HullStairsTop", 16)// &
+        this.SingleThrust = new spritestack("SingleThrust", 16)// e
+        this.TripleThrust = new spritestack("TripleThrust", 16)// E
     }
 
     getBlock(x, y, z) {
@@ -59,7 +86,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tcbxjJpldABCD123456789", 8).forEach(voxel => {
+        this.area(player, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -117,7 +144,13 @@ class world {
                 case "t":
                     this.tile.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "c":
-                    this.cabinet.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                    this.controlpanel1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "d":
+                    this.controlpanel2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "i":
+                    this.controlpanel3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "f":
+                    this.controlpanel4.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "b":
                     this.bricks.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "x":
@@ -128,8 +161,6 @@ class world {
                     this.rotatedbars.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "p":
                     this.pipe.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
-                case "l":
-                    this.plant.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "A":
                     this.door1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "B":
@@ -138,6 +169,14 @@ class world {
                     this.door3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "D":
                     this.door4.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "*":
+                    this.Rdoor1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "(":
+                    this.Rdoor2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case ")":
+                    this.Rdoor3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
+                case "_":
+                    this.Rdoor4.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "1":
                     this.table1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity);break;
                 case "2":
@@ -156,6 +195,48 @@ class world {
                     this.table8.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "9":
                     this.table9.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "s":
+                    this.screen1.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "S":
+                    this.screen2.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "T":
+                    this.screen3.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "m":
+                    this.mesh.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "w":
+                    this.LineWall.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+
+                // Spaceship
+                case "`":
+                    this.Exhaust.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "l":
+                    this.ExhaustLeft.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "r":
+                    this.ExhaustRight.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "R":
+                    this.ExhaustTop.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "g":
+                    this.GlassBlock.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "G":
+                    this.GlassCorner.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "!":
+                    this.HullBlockBottom.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "@":
+                    this.HullBlockLeft.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "#":
+                    this.HullBlockRight.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "$":
+                    this.HullLightLeft.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "%":
+                    this.HullLightRight.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "^":
+                    this.HullStairsBottom.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "&":
+                    this.HullStairsTop.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "e":
+                    this.SingleThrust.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "E":
+                    this.TripleThrust.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "player":
                     ctx.restore();
                     player.draw(ctx);

@@ -169,7 +169,7 @@ class player extends spritestack {
         }
 
         let grounded = false;
-        world.area(this, "tcbxjJpldABCD123456789").forEach(voxel => {
+        world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw").forEach(voxel => {
             if (this.grounded(voxel)) {
                 grounded = true;
             }
