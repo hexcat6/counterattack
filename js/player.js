@@ -4,7 +4,7 @@ function createImage(url) {
     return img;
 }
 
-const voxelCharacters = "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmwFWh";
+const voxelCharacters = "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmwFWhaHIkKLMnNoOPqQsSTuUv[{]";
 
 class player extends spritestack {
     // x, y, width, height, depth, angle, name, sideLength
