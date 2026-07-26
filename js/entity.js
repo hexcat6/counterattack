@@ -29,9 +29,7 @@ class entity extends spritestack {
 
     static update(player, world) {
         entities.forEach(entity => {
-            if (!(entity instanceof sign)) {
-                entity.update(player, world);
-            }
+            entity.update(player, world);
         });
     }
 }
@@ -90,8 +88,8 @@ class clone extends entity {
         if (this.attackCooldown <= 0) {
             if (distance < range && Math.abs(targetAngle) < 45) {
                 this.attackCooldown = attackSpeed;
-                this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
-                new sound("hit", "local", false, this.x, this.y, this.z).play();
+                // this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
+                // new sound("hit", "local", false, this.x, this.y, this.z).play();
             }
         }
     }

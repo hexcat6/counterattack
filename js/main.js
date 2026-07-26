@@ -896,6 +896,7 @@ function update() {
 
     allParticals = [];
     pp.update(input, levels[level]);
+    entity.update(pp, levels[level]);
     particleSystem.update();
     
     if (input.indexOf(" ") !== -1) {
