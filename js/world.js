@@ -37,6 +37,9 @@ class world {
         this.screen3 = new spritestack("screen3", 16)// T
         this.mesh = new spritestack("mesh", 16)// m
         this.LineWall = new spritestack("LineWall", 16)// w
+        this.hangarfloor = new spritestack("hangarfloor", 16)// F
+        this.hangarwall = new spritestack("hangarwall", 16)// W
+        this.hangardoor = new spritestack("hangardoor", 16)// h
 
         // Spaceship
         this.Exhaust = new spritestack("Exhaust", 16)// `
@@ -86,7 +89,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw", 8).forEach(voxel => {
+        this.area(player, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmwFWh", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });
@@ -205,6 +208,12 @@ class world {
                     this.mesh.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
                 case "w":
                     this.LineWall.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "F":
+                    this.hangarfloor.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "W":
+                    this.hangarwall.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
+                case "h":
+                    this.hangardoor.draw(ctx, voxel.x, voxel.y, voxel.z, this.angle, opacity); break;
 
                 // Spaceship
                 case "`":

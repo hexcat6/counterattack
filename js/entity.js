@@ -37,70 +37,11 @@ class entity extends spritestack {
 }
 
 
-class sign extends entity {
-    constructor(x, y, z, angle, message)  {
-        super("sign", 12, x, y, z, 1, 1, 1, angle);
-        this.message = message;
-        this.clicked = false;
-    }
 
-    transform(angle, blockSize) {
-        angle = angle * Math.PI / 180.0;
-        const i_x = Math.cos(angle) * blockSize;
-        const i_y = Math.sin(angle) * blockSize;
-        const j_x = Math.cos(angle + Math.PI / 2) * blockSize;
-        const j_y = Math.sin(angle + Math.PI / 2) * blockSize;
-
-        return { i: {x: i_x, y: i_y}, j: {x: j_x, y: j_y}};
-    }
-
-    toScreenCoordinate(i, j, x, y) {
-        return {
-            x: x * i.x + y * j.x,
-            y: x * i.y + y * j.y,
-        }
-    }
-
-    click(worldAngle, blockSize, mouseX, mouseY, player) {
-        const {i, j} = this.transform(worldAngle, blockSize);
-        const screenPos = this.toScreenCoordinate(i, j, this.x, this.y);
-        const playerPos = this.toScreenCoordinate(i, j, player.x, player.y);
-        // acount world map translation
-        screenPos.x += 50-playerPos.x;
-        screenPos.y += 50-playerPos.y+player.z*blockSize;
-
-        const clicked = mouseX >= screenPos.x-blockSize/2 && mouseX <= screenPos.x + blockSize/2 &&
-                        mouseY >= screenPos.y-blockSize   && mouseY <= screenPos.y + blockSize;
-        if (clicked) {
-            this.clicked = !this.clicked;
-        }
-        return clicked;
-    }
-
-    draw(ctx, x, y, z, angle) {
-        super.draw(ctx, x, y, z, angle+this.angle);
-        if (this.clicked) {
-            ctx.save();
-            ctx.translate(Math.round(x), Math.round(y - z));
-            ctx.fillStyle = "#a9b2a2";// white background for text
-            ctx.fillRect(-ctx.measureText(this.message).width / 2 - 2, -25, ctx.measureText(this.message).width + 4, 6);
-            ctx.beginPath();// draw triangle
-            ctx.moveTo(-3, -19);
-            ctx.lineTo(3, -19);
-            ctx.lineTo(0, -14);
-            ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = "#2e222f";
-            ctx.fillText(this.message, Math.round(-ctx.measureText(this.message).width / 2), -20);
-            ctx.restore();
-        }
-    }
-}
-
-class knight extends entity {
+class clone extends entity {
     // Makes enemy?
     constructor(x, y, z) {
-        super("knight", 15, x, y, z, 1, 1, 1.5, 0);
+        super("clone", 15, x, y, z, 1, 1, 1.5, 0);
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack
@@ -195,7 +136,7 @@ class knight extends entity {
         }
 
         let grounded = false;
-        world.area(this, "tslpfbdgmuc").forEach(voxel => {
+        world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmwFWh").forEach(voxel => {
             if (this.grounded(voxel)) {
                 grounded = true;
             }
@@ -217,7 +158,7 @@ class knight extends entity {
         this.vy /= 12*2;
         this.vz /= 12*2;
 
-        var voxels = world.area(this, "tslpfbdgmuc", 1);// voxels in surrounding area
+        var voxels = world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmwFWh", 1);// voxels in surrounding area
 
         // moves guy (s=vt)
         this.x += this.vx * deltaTime;
@@ -363,10 +304,10 @@ class archer extends entity {
 }
 
 
-class king extends knight {
+class count extends clone {
     constructor(x, y, z) {
         super(x, y, z);
-        this.name = "king";
+        this.name = "count";
         this.maxHealth = 250;
         this.health = this.maxHealth;
         for (let i = 0; i < this.imageCount; i++) {
