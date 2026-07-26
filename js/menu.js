@@ -45,6 +45,7 @@ function reset() {
     resetButton.style.display = 'none'; // Hide the reset button
     screen = "game";
     level = 0;
+    pp.health = pp.maxHealth;
     levelChange();
     loop();
 }
