@@ -623,17 +623,23 @@ var level4 = new world( //50-> x 30^
     ]
 );
 
-var level = 2;
+var level = 1;
 const levels = [level1, level2, level3, level4];
 // var rain = new particleSystem("#5996a8", 2000, 0, 0, 5, levels[level].width, levels[level].height, 1, 0, 0, -0.05, 100);
 
 
 
 function level1Enemies() {
-    new clone(2, 2, 2);
+    new clone(10, 16, 2);
+    new clone(22, 4, 2);
+    new clone(34, 4, 2);
+    new clone(40, 10, 2);
+    new clone(28, 20, 2);
+    new scientist(32, 29, 2);
+    new scientist(35, 29, 2);
 }
 function level2Enemies() {
-
+    new scientist(12, 12, 2);
 }
 function level3Enemies() {
 
@@ -647,7 +653,7 @@ function BossFight() {
     new count(2, 2, 2);
 }
 
-level1Enemies();
+level2Enemies();
 
 var input = [];
 const key = ["w", "a", "s", "d", " ", "e", "f", "q"];
