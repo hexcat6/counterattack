@@ -59,7 +59,7 @@ class world {
         const {i, j} = this.transform(this.angle, blockSize);
         var voxels = [];
 
-        this.area(player, "tcbxjJpldABCD123456789", 6).forEach(voxel => {
+        this.area(player, "tcbxjJpldABCD123456789", 8).forEach(voxel => {
             let pos = this.toScreenCoordinate(i, j, voxel.x, voxel.y);
             voxels.push({ x: pos.x, y: pos.y, z: voxel.z * blockSize, type: voxel.type });
         });

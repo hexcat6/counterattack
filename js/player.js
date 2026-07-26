@@ -17,8 +17,10 @@ class player extends spritestack {
         this.angle = 0;
         this.aangle = 0;// angle acceleration
         this.slashParticle = null;
+        this.dashParticle = null;
         this.attackCooldown = 0;
         this.dashCooldown = 0;
+        this.dead = false;
         this.maxHealth = 300;
         this.health = this.maxHealth;
         this.frameX = 0;
@@ -45,7 +47,7 @@ class player extends spritestack {
         this.frameDurations[this.hurt] = 500;
         this.frameDurations[this.walk] = 100;
         this.frameDurations[this.jump] = 200;
-        this.frameDurations[this.dash] = 500;
+        this.frameDurations[this.dash] = 100;
         this.frameDurations[this.attacker] = 200;
         this.frameDurations[this.death] = 1000;
     }
@@ -86,7 +88,27 @@ class player extends spritestack {
         const now = performance.now();
         let nextState = this.frameY;
 
-        if (this.frameY === this.hurt && now < this.nextFrameAt) {
+        if (this.dead) {
+            nextState = this.death;
+        } else if (input.includes("e") && this.attackCooldown <= 0) {
+            this.attack(-90);
+            nextState = this.attacker;
+        } else if ((input.includes("q") && this.dashCooldown <= 0)) {
+            if (this.ax === 0 && this.ay === 0) {
+                this.ax += Math.cos((this.angle - 90) * Math.PI / 180.0);
+                this.ay += Math.sin((this.angle - 90) * Math.PI / 180.0);
+            }
+            this.ax *= 20;
+            this.ay *= 20;
+            this.dashCooldown = 60;
+            nextState = this.dash;
+            new sound("spark").play();
+        } else if (this.frameY === this.dash && now < this.nextFrameAt) {
+            this.dashParticle = new sparcks(this.x, this.y, this.z, this.vx, this.vy, this.vz);
+            nextState = this.dash;
+        } else if (this.frameY === this.attacker && now < this.nextFrameAt) {
+            nextState = this.attacker;
+        } else if (this.frameY === this.hurt && now < this.nextFrameAt) {
             nextState = this.hurt;
         } else if (input.includes(" ") || this.az) {
             nextState = this.jump;
@@ -110,6 +132,20 @@ class player extends spritestack {
                 this.slashParticle = null; // Clear the particle when done
             }
         }
+        if (this.dashParticle) {
+            this.dashParticle.update();
+            if (this.dashParticle.particles.length === 0) {
+                this.dashParticle = null;
+            }
+        }
+        if (this.dead) {
+            this.ax = 0;
+            this.ay = 0;
+            this.az = 0;
+            this.vx = 0;
+            this.vy = 0;
+            this.vz = 0;
+        }
         const turningRate = 2; // Degrees per update
         this.aangle = 0;
         if (input.includes("a")) {
@@ -121,22 +157,15 @@ class player extends spritestack {
         this.angle += this.aangle*deltaTime; // Update angle based on input
 
         if (input.includes("w")) {
-            this.ax = Math.cos((this.angle-90) * Math.PI / 180.0);
-            this.ay = Math.sin((this.angle-90) * Math.PI / 180.0);
+            this.ax += Math.cos((this.angle-90) * Math.PI / 180.0);
+            this.ay += Math.sin((this.angle-90) * Math.PI / 180.0);
         }
         if (input.includes("s")) {
-            this.ay = Math.sin((this.angle+90) * Math.PI / 180.0);
-            this.ax = Math.cos((this.angle+90) * Math.PI / 180.0);
+            this.ay += Math.sin((this.angle+90) * Math.PI / 180.0);
+            this.ax += Math.cos((this.angle+90) * Math.PI / 180.0);
         }
         if (input.includes("e")) {
             this.attack(-90);
-        }
-        if (input.includes("q") && this.dashCooldown <= 0) {
-            this.ax *= 2;
-            this.ay *= 2;
-            this.dashCooldown = 60;
-            this.nextState = this.dash;
-            
         }
 
         let grounded = false;
@@ -151,7 +180,7 @@ class player extends spritestack {
         } else {
             this.az = 0;// Reset vertical velocity if grounded
         }
-        if (input.includes(" ") && grounded) {
+        if (!this.dead && input.includes(" ") && grounded) {
             // let jump = new sound("jump", "global");
             // jump.setVolume(0.1);
             // jump.play();
@@ -169,43 +198,52 @@ class player extends spritestack {
 
         var voxels = world.area(this, "tcbxjJpldABCD123456789", 3);// voxels in surrounding area
 
-        this.x += this.vx * deltaTime;
-        voxels.forEach(voxel => {
-            if (world.aabb(this, voxel)) {
-                if (this.vx > 0) {
-                    this.x = voxel.x - this.w;
-                } else {
-                    this.x = voxel.x + voxel.w;
+        if (!this.dead) {
+            this.x += this.vx * deltaTime;
+            voxels.forEach(voxel => {
+                if (world.aabb(this, voxel)) {
+                    if (this.vx > 0) {
+                        this.x = voxel.x - this.w;
+                    } else {
+                        this.x = voxel.x + voxel.w;
+                    }
                 }
-            }
-        });
+            });
 
-        this.y += this.vy * deltaTime;
-        voxels.forEach(voxel => {
-            if (world.aabb(this, voxel)) {
-                if (this.vy > 0) {
-                    this.y = voxel.y - this.h;
-                } else {
-                    this.y = voxel.y + voxel.h;
+            this.y += this.vy * deltaTime;
+            voxels.forEach(voxel => {
+                if (world.aabb(this, voxel)) {
+                    if (this.vy > 0) {
+                        this.y = voxel.y - this.h;
+                    } else {
+                        this.y = voxel.y + voxel.h;
+                    }
                 }
-            }
-        });
+            });
 
-        this.z += this.vz * deltaTime;
-        voxels.forEach(voxel => {
-            if (world.aabb(this, voxel)) {
-                if (this.vz > 0) {
-                    this.z = voxel.z - this.d;
-                } else {
-                    this.z = voxel.z + voxel.d;
+            this.z += this.vz * deltaTime;
+            voxels.forEach(voxel => {
+                if (world.aabb(this, voxel)) {
+                    if (this.vz > 0) {
+                        this.z = voxel.z - this.d;
+                    } else {
+                        this.z = voxel.z + voxel.d;
+                    }
                 }
-            }
-        });
-
+            });
+        }
         this.ax = 0;this.ay = 0;//this.az = 0;
 
-        if(this.health <= 0) {
-            levelChange();
+        if (this.health <= 0 && !this.dead) {
+            this.dead = true;
+            this.frameY = this.death;
+            this.frameX = 0;
+            this.nextFrameAt = now + this.frameDurations[this.death];
+        }
+        if (this.dead && now >= this.nextFrameAt) {
+            if (typeof levelChange === "function") {
+                levelChange();
+            }
         }
 
         if (now >= this.nextFrameAt) {
@@ -239,9 +277,12 @@ class player extends spritestack {
     }
 
     attack(angle) {
+        if (this.dead) {
+            return;
+        }
         if (this.attackCooldown <= 0) {
             this.attackCooldown = 30; // Reset cooldown
-            this.slashParticle = new slash(this.x, this.y, this.z+1, angle+this.angle, -1);
+            // this.slashParticle = new slash(this.x, this.y, this.z+1, angle+this.angle, -1);
             // new sound("hit", "local", false, this.x, this.y, this.z).play();
         }
     }
@@ -250,6 +291,14 @@ class player extends spritestack {
         this.health += damage;
         this.health = Math.max(0, this.health);
         
+        if (this.health <= 0) {
+            this.dead = true;
+            this.frameY = this.death;
+            this.frameX = 0;
+            this.nextFrameAt = performance.now() + this.frameDurations[this.death];
+            return;
+        }
+
         this.frameY = this.hurt;
         this.frameX = 0;
         this.nextFrameAt = performance.now() + this.frameDurations[this.hurt];

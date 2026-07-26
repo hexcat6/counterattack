@@ -50,16 +50,6 @@ class particleSystem {
         ctx.fillRect(x, y-z, 1, 1);
     }
 
-    // static isPointInsideAABB(point, box) {
-    //     return (
-    //         point.x >= box.x &&
-    //         point.x <= box.x + box.w &&
-    //         point.y >= box.y &&
-    //         point.y <= box.y + box.h &&
-    //         point.z >= box.z &&
-    //         point.z <= box.z + box.d
-    //     );
-    // }
     static isPointInsideAABB(point, box) {
         return  point.x > box.x &&
                 point.x < box.x + box.w &&
@@ -75,70 +65,38 @@ class particleSystem {
             particalSystems[i].update();
         }
     }
+
+    static del(particalOwnerID) {
+        particalSystems.splice(particalSystems.findIndex(e => particalOwnerID == e.particalOwnerID), 1);
+    }
 }
 
-class slash extends particleSystem {
-    constructor(x, y, z, angle, damage) {
-        super("#a9b2a2", 50, x, y, z, 1, 1, 0.1, Math.cos(angle * Math.PI / 180.0), Math.sin(angle * Math.PI / 180.0), 0, 10);
+
+
+class sparcks extends particleSystem {
+    constructor(x, y, z, vx, vy, vz) {
+        super("#85deff", 10, x, y, z, 1, 1, 1.5, vx, vy, vz, 60);
         this.particles = [];
         this.x = x;
         this.y = y;
         this.z = z;
-        this.damage = damage;
-        for (let i = 0; i < this.count; i++) {
-            this.particles.push({
-                x: this.x + Math.cos((angle + (i%2==0?-i:i)) * Math.PI / 180.0),
-                y: this.y + Math.sin((angle + (i%2==0?-i:i)) * Math.PI / 180.0),
-                z: this.z,
-                colour: this.colour,
-                lifetime: Math.random() * 10,
-                damage: this.damage,
-                particalOwnerID: this.particalOwnerID,
-            });
-        }
-    }
-    update() {
-        for (let i = 0; i < this.particles.length; i++) {
-            this.particles[i].lifetime -= deltaTime;
-            if (!this.isAlive(this.particles[i])) {
-                this.particles.splice(i, 1);
-            } else {
-                allParticals.push(this.particles[i]);
-            }
-        }
-    }
-}
-
-class arrow extends particleSystem {
-    constructor(x, y, z, angle, damage) {
-        super("#993d41", 100, x, y, z, 1, 1, 0.1, Math.cos(angle * Math.PI / 180.0), Math.sin(angle * Math.PI / 180.0), 0, 60);
-        this.particles = [];
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.damage = damage;
-        this.angle = angle;
         for (let i = 0; i < this.count; i++) {
             this.particles.push({
                 x: this.x,
                 y: this.y,
                 z: this.z,
-                colour: Math.random() < 0.5 ? "#993d41" : "#a9b2a2", // Random color for variation
-                lifetime: Math.random() * 10,
-                damage: this.damage,
+                colour: Math.random() < 0.5 ? "#85deff" : "#f2f2f2", // Random color for variation
+                lifetime: Math.random() * 60,
                 particalOwnerID: this.particalOwnerID,
             });
         }
     }
 
     update() {
-        this.vx = Math.cos(this.angle * Math.PI / 180.0);
-        this.vy = Math.sin(this.angle * Math.PI / 180.0);
-        this.vz = 0.1; // Assuming no vertical movement for the arrow
         for (let i = 0; i < this.particles.length; i++) {
-            this.particles[i].x += this.vx * deltaTime;
-            this.particles[i].y += this.vy * deltaTime;
-            this.particles[i].z += this.vz * deltaTime;
+            this.particles[i].x += -this.vx + (((Math.random()*2)-1)*0.1) * deltaTime;
+            this.particles[i].y += -this.vy + (((Math.random()*2)-1)*0.1) * deltaTime;
+            this.particles[i].z += -this.vz + (((Math.random()*2)-1)*0.1) * deltaTime;
     
             this.particles[i].lifetime -= deltaTime;
             if (!this.isAlive(this.particles[i])) {
@@ -147,5 +105,11 @@ class arrow extends particleSystem {
                 allParticals.push(this.particles[i]);
             }
         }
+        this.lifetime -= deltaTime;
+        if (this.lifetime < 0) {
+            particleSystem.del(this.particalOwnerID);
+        }
     }
+
+    
 }
