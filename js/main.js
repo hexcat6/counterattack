@@ -753,24 +753,6 @@ function levelChange() {
 
 function update() {
 
-<<<<<<< Updated upstream
-    if (gameWon = true) {
-        // u win idk figure this bit out
-    }
-
-
-    /*if (level == 1 && controlRoomStart.ended == true) {
-        controlRoom.play();
-    }
-    if (level == 2 && grandHallStart.ended == true) {
-        grandHall.play();
-    }
-    if (level == 3 && hangarStart.ended == true) {
-        hangar.play();
-    }*/
-
-=======
->>>>>>> Stashed changes
     //console.log(Math.floor(pp.x), Math.floor(pp.y), Math.floor(pp.z));
     //console.log(Math.floor(clone.x), Math.floor(clone.y), Math.floor(clone.z));
 
