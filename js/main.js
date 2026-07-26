@@ -907,7 +907,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = "#141414";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    levels[level].draw(ctx, pp, [], allParticals);
+    levels[level].draw(ctx, pp, entities, allParticals);
     if (input.indexOf("f") !== -1) {
         ctx.fillText(`fps: ${getFPS()}`, 1, 10);
     }

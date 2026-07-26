@@ -71,8 +71,6 @@ class particleSystem {
     }
 }
 
-
-
 class sparcks extends particleSystem {
     constructor(x, y, z, vx, vy, vz) {
         super("#85deff", 10, x, y, z, 1, 1, 1.5, vx, vy, vz, 60);
@@ -112,4 +110,44 @@ class sparcks extends particleSystem {
     }
 
     
+}
+
+function lerp(a, b, t) {
+    return a + (b - a) * t;
+}
+
+class lightning extends particleSystem {
+    constructor(sx, sy, sz, ex, ey, ez) {// start(xyz), end(xyz)
+        super("#85deff", 1000, sx, sy, sz, 0, 0, 0, 0, 0, 0, 60);
+        this.particles = [];
+        this.x = sx;
+        this.y = sy;
+        this.z = sz;
+        for (let i = 0; i < this.count; i++) {
+            var t = i/this.count;
+            this.particles.push({
+                x: lerp(sx, ex, t),
+                y: lerp(sy, ey, t),
+                z: lerp(sz, ez, t),
+                colour: Math.random() < 0.5 ? "#85deff" : "#f2f2f2", // Random color for variation
+                lifetime: 60,
+                particalOwnerID: this.particalOwnerID,
+            });
+        }
+    }
+
+    update() {
+        for (let i = 0; i < this.particles.length; i++) {
+            this.particles[i].lifetime -= deltaTime;
+            if (!this.isAlive(this.particles[i])) {
+                this.particles.splice(i, 1);
+            } else {
+                allParticals.push(this.particles[i]);
+            }
+        }
+        this.lifetime -= deltaTime;
+        if (this.lifetime < 0) {
+            particleSystem.del(this.particalOwnerID);
+        }
+    }
 }

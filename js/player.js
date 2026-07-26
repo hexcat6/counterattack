@@ -18,7 +18,7 @@ class player extends spritestack {
         this.d = d;
         this.angle = 0;
         this.aangle = 0;// angle acceleration
-        this.slashParticle = null;
+        this.attackParticle = null;
         this.dashParticle = null;
         this.attackCooldown = 0;
         this.dashCooldown = 0;
@@ -50,7 +50,7 @@ class player extends spritestack {
         this.frameDurations[this.walk] = 100;
         this.frameDurations[this.jump] = 200;
         this.frameDurations[this.dash] = 100;
-        this.frameDurations[this.attacker] = 200;
+        this.frameDurations[this.attacker] = 2000;
         this.frameDurations[this.death] = 1000;
     }
 
@@ -128,18 +128,7 @@ class player extends spritestack {
 
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         this.dashCooldown = Math.max(0, this.dashCooldown - deltaTime);
-        if (this.slashParticle) {
-            this.slashParticle.update();
-            if (this.slashParticle.particles.length === 0) {
-                this.slashParticle = null; // Clear the particle when done
-            }
-        }
-        if (this.dashParticle) {
-            this.dashParticle.update();
-            if (this.dashParticle.particles.length === 0) {
-                this.dashParticle = null;
-            }
-        }
+
         if (this.dead) {
             this.ax = 0;
             this.ay = 0;
@@ -284,7 +273,12 @@ class player extends spritestack {
         }
         if (this.attackCooldown <= 0) {
             this.attackCooldown = 30; // Reset cooldown
-            // this.slashParticle = new slash(this.x, this.y, this.z+1, angle+this.angle, -1);
+            var sx = this.x + (Math.sin((-this.angle+160) * Math.PI / 180.0));// arm location
+            var sy = this.y + (Math.cos((-this.angle+160) * Math.PI / 180.0));// arm location
+            var ex = this.x + (Math.sin((-this.angle+180) * Math.PI / 180.0) * 5);
+            var ey = this.y + (Math.cos((-this.angle+180) * Math.PI / 180.0) * 5);
+            var ez = this.z + 1;
+            this.attackParticle = new lightning(sx, sy, ez, ex, ey, ez);
             // new sound("hit", "local", false, this.x, this.y, this.z).play();
         }
     }
