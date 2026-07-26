@@ -7,8 +7,8 @@ font.load().then((font) => {
 });
 
 const pp = new player(3, 3, 1, 0.9, 0.9, 1.5, 180, "cyborg", 16);
+var bossFight = false;
 
-// Make base/mid/top wall feature so it looks less ugly
 var level1 = new world(
     [
         [
@@ -671,7 +671,15 @@ function level4Enemies() {
     new clone(28, 9, 1);
 }
 function BossFight() {
-    new count(30, 20, 2);
+    if (bossFight == false) {
+        new count(30, 20, 2);
+        bossFight = true;
+        console.log("Boss Fight");
+    }
+    else if (bossFight == true) {
+        gameWon = true;
+        console.log("You win!");
+    }
 }
 
 level1Enemies();
@@ -746,15 +754,13 @@ function update() {
             levelChange();
             console.log("Level " + (level+1))
         }
-        else if (level == 3) {
+        else if (level >= 3) {
             BossFight();
-            console.log("Boss Fight")
         }
     }
     
     //console.log(Math.floor(pp.x), Math.floor(pp.y), Math.floor(pp.z));
     //console.log(Math.floor(clone.x), Math.floor(clone.y), Math.floor(clone.z));
-    //console.log(entities.length);
 
     allParticals = [];
     pp.update(input, levels[level]);
