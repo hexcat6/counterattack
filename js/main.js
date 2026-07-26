@@ -657,7 +657,6 @@ function level3Enemies() {
     new mutant(31, 7, 1);
 }
 function level4Enemies() {
-    new clone(9, 8, 1);
     new clone(15, 8, 1);
     new mutant(17, 7, 1);
     new clone(21, 8, 1);
@@ -746,17 +745,6 @@ function update() {
 
     if (gameWon = true) {
         // u win idk figure this bit out
-    }
-
-    if (entities.length == 0) {
-        if (level != 3) {
-            level++;
-            levelChange();
-            console.log("Level " + (level+1))
-        }
-        else if (level >= 3) {
-            BossFight();
-        }
     }
     
     //console.log(Math.floor(pp.x), Math.floor(pp.y), Math.floor(pp.z));

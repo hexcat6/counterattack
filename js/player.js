@@ -189,6 +189,22 @@ class player extends spritestack {
 
         var voxels = world.area(this, voxelCharacters, 3);// voxels in surrounding area
 
+        let doors = world.area(this, "AB*(", 1);
+
+        if (level < 3) {
+            doors.forEach(door => {
+                if (entities.length == 0) {
+                    level++;
+                    levelChange();
+                    console.log("Level " + (level + 1));
+                }
+            });
+        }
+        else if (entities.length == 0) {
+            console.log("Player class called boss fight");
+            BossFight();
+        }
+
         if (!this.dead) {
             this.x += this.vx * deltaTime;
             voxels.forEach(voxel => {
