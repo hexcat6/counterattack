@@ -4,6 +4,8 @@ function createImage(url) {
     return img;
 }
 
+const voxelCharacters = "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw";
+
 class player extends spritestack {
     // x, y, width, height, depth, angle, name, sideLength
     constructor(x, y, z, w, h, d, angle, name, sideLength) {
@@ -169,7 +171,7 @@ class player extends spritestack {
         }
 
         let grounded = false;
-        world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw").forEach(voxel => {
+        world.area(this, voxelCharacters).forEach(voxel => {
             if (this.grounded(voxel)) {
                 grounded = true;
             }
@@ -196,7 +198,7 @@ class player extends spritestack {
         this.vy /= 12; // Ground Friction
         this.vz /= 12; // Air Friction
 
-        var voxels = world.area(this, "tbxjJpABCD*()_123456789cdifsST`lrRgG!@#$%^&eEmw", 3);// voxels in surrounding area
+        var voxels = world.area(this, voxelCharacters, 3);// voxels in surrounding area
 
         if (!this.dead) {
             this.x += this.vx * deltaTime;
