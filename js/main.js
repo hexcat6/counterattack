@@ -726,18 +726,27 @@ function levelChange() {
         pp.x = 9;
         pp.y = 2;
         pp.z = 1;
+        startMusic.stop();
+        controlRoom.play();
+        //controlRoomStart.play();
     }
     if (level == 2) {
         level3Enemies();
         pp.x = 2;
         pp.y = 4;
         pp.z = 1;
+        controlRoom.stop();
+        grandHall.play();
+        //grandHallStart.play();
     }
     if (level == 3) {
         level4Enemies();
         pp.x = 3;
         pp.y = 16;
         pp.z = 1;
+        grandHall.stop();
+        hangar.play();
+        //hangarStart.play();
     }
     
 }
@@ -747,7 +756,18 @@ function update() {
     if (gameWon = true) {
         // u win idk figure this bit out
     }
-    
+
+
+    /*if (level == 1 && controlRoomStart.ended == true) {
+        controlRoom.play();
+    }
+    if (level == 2 && grandHallStart.ended == true) {
+        grandHall.play();
+    }
+    if (level == 3 && hangarStart.ended == true) {
+        hangar.play();
+    }*/
+
     //console.log(Math.floor(pp.x), Math.floor(pp.y), Math.floor(pp.z));
     //console.log(Math.floor(clone.x), Math.floor(clone.y), Math.floor(clone.z));
 

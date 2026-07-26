@@ -1,5 +1,12 @@
 var screen = "start";// = start, game, death, win
 const startMusic = new sound("Intro-Armoury", "global", false);
+const controlRoomStart = new sound("ControlRoomStart", "global", false);
+const controlRoom = new sound("ControlRoom", "global", true);
+const grandHallStart = new sound("GrandHallStart", "global", false);
+const grandHall = new sound("GrandHall", "global", true);
+const hangarStart = new sound("HangarStart", "global", false);
+const hangar = new sound("ControlRoom", "global", true);
+const hallway = new sound("Hallway", "global", true);
 
 function play() {
     const playButton = document.getElementById('play');
