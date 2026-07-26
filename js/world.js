@@ -114,7 +114,7 @@ class world {
         });
 
         let pos = this.toScreenCoordinate(i, j, player.x, player.y);
-        voxels.push({ x: pos.x, y: pos.y, z: (player.z+1)*blockSize, type: "player"});
+        voxels.push({ x: pos.x, y: pos.y, z: (player.z+0.5)*blockSize, type: "player"});
 
         entities.forEach(entity => {
             let pos = this.toScreenCoordinate(i, j, entity.x, entity.y);

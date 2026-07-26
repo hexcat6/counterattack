@@ -631,6 +631,7 @@ const levels = [level1, level2, level3, level4];
 
 function level1Enemies() {
     new clone(2, 2, 2);
+    new clone(5, 5, 2);
 }
 function level2Enemies() {
 
@@ -712,6 +713,37 @@ function update() {
     entity.update(pp, levels[level]);
     particleSystem.update();
     
+     // damage check by particles
+    allParticals.forEach(partical => {
+        if (!partical.damage)
+            return;
+        entities.forEach(entity => {
+            if (entity?.slashParticle?.particalOwnerID == partical.particalOwnerID)
+                return;
+            // Skip particles from the same owner
+            if (particleSystem.isPointInsideAABB(partical, entity)) {
+                entity.takeDamage(partical.damage);
+                partical.lifetime = 0;
+                // Remove the particle after damage
+            }
+        }
+        );
+    }
+    );
+
+    allParticals.forEach(partical => {
+        if (!partical.damage)
+            return;
+        if (pp?.attackParticle?.particalOwnerID == partical.particalOwnerID)
+            return;
+        if (particleSystem.isPointInsideAABB(partical, pp)) {
+            pp.takeDamage(partical.damage);
+            partical.lifetime = 0;
+            // Remove the particle after damage
+        }
+    }
+    );
+
     if (input.indexOf(" ") !== -1) {
         input.splice(input.indexOf(" "), 1);
     }

@@ -272,14 +272,16 @@ class player extends spritestack {
             return;
         }
         if (this.attackCooldown <= 0) {
-            this.attackCooldown = 30; // Reset cooldown
+            this.attackCooldown = 120; // Reset cooldown
             var sx = this.x + (Math.sin((-this.angle+160) * Math.PI / 180.0));// arm location
             var sy = this.y + (Math.cos((-this.angle+160) * Math.PI / 180.0));// arm location
             var ex = this.x + (Math.sin((-this.angle+180) * Math.PI / 180.0) * 5);
             var ey = this.y + (Math.cos((-this.angle+180) * Math.PI / 180.0) * 5);
             var ez = this.z + 1;
+            new sound("thunder", "local", false, this.x, this.y, this.z).play();
+            // var s = new sound(`Charge${Math.ceil(Math.random() * 5)}`, "local", false, this.x, this.y, this.z).play();
             this.attackParticle = new lightning(sx, sy, ez, ex, ey, ez);
-            // new sound("hit", "local", false, this.x, this.y, this.z).play();
+
         }
     }
 

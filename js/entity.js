@@ -39,7 +39,7 @@ class entity extends spritestack {
 class clone extends entity {
     // Makes enemy?
     constructor(x, y, z) {
-        super("clone", 15, x, y, z, 1, 1, 1.5, 0);
+        super("clone", 16, x, y, z, 1, 1, 1.5, 0);
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack

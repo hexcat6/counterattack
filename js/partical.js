@@ -116,6 +116,12 @@ function lerp(a, b, t) {
     return a + (b - a) * t;
 }
 
+function tri_wave(t) {// triangle wave
+    const p = 0.2;// period
+    const h = 0.5;// height
+    return h*Math.abs(((t+0.05)/p)-Math.floor(((t+0.05)/p)+1/2))-(h/4);
+}
+
 class lightning extends particleSystem {
     constructor(sx, sy, sz, ex, ey, ez) {// start(xyz), end(xyz)
         super("#85deff", 1000, sx, sy, sz, 0, 0, 0, 0, 0, 0, 60);
@@ -126,12 +132,13 @@ class lightning extends particleSystem {
         for (let i = 0; i < this.count; i++) {
             var t = i/this.count;
             this.particles.push({
-                x: lerp(sx, ex, t),
-                y: lerp(sy, ey, t),
-                z: lerp(sz, ez, t),
+                x: lerp(sx, ex, t) + tri_wave(t),
+                y: lerp(sy, ey, t) + tri_wave(t),
+                z: lerp(sz, ez, t) + tri_wave(t),
                 colour: Math.random() < 0.5 ? "#85deff" : "#f2f2f2", // Random color for variation
                 lifetime: 60,
                 particalOwnerID: this.particalOwnerID,
+                damage: -100,
             });
         }
     }
