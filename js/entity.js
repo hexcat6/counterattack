@@ -43,7 +43,7 @@ class clone extends entity {
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack
-        this.slashParticle = null;
+        this.attackParticle = null;
         this.maxHealth = 100;
         this.health = this.maxHealth;
     }
@@ -88,7 +88,7 @@ class clone extends entity {
         if (this.attackCooldown <= 0) {
             if (distance < range && Math.abs(targetAngle) < 45) {
                 this.attackCooldown = attackSpeed;
-                // this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
+                this.attackParticle = new punch(this.x+(this.w/2)+Math.cos((this.angle-90)* (Math.PI/180.0)), this.y+(this.h/2)+Math.sin((this.angle-90)* (Math.PI/180.0)), this.z+(this.d/2));
                 // new sound("hit", "local", false, this.x, this.y, this.z).play();
             }
         }
@@ -98,10 +98,10 @@ class clone extends entity {
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         const turningRate = 2;
         
-        if (this.slashParticle) {
-            this.slashParticle.update();
-            if (this.slashParticle.particles.length === 0) {
-                this.slashParticle = null;
+        if (this.attackParticle) {
+            this.attackParticle.update();
+            if (this.attackParticle.particles.length === 0) {
+                this.attackParticle = null;
             }
         }
 
@@ -197,19 +197,19 @@ class clone extends entity {
     draw(ctx, x, y, z, angle) {
         super.draw(ctx, x, y, z, angle + this.angle);
         ctx.save();
-        ctx.translate(Math.round(x), Math.round(y-z-20)); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
-        ctx.fillRect(-10, 0, 20, 2);// Health bar background
+        ctx.translate(Math.round(x), Math.round(y-z-40)); // Center the player on the canvas
+        ctx.fillStyle = "#2b2b2b";
+        ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
+            ctx.fillStyle = "#1a331d";
         } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
+            ctx.fillStyle = "#387542";
         } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
+            ctx.fillStyle = "#58b86a";
         } else {
-            ctx.fillStyle = "#a9b2a2";
+            ctx.fillStyle = "#7aff95";
         }
-        ctx.fillRect(-10, 0, 20 * (this.health / this.maxHealth), 2);// health bar foregound
+        ctx.fillRect(-10, 5, 20 * (this.health / this.maxHealth), 2);// health bar foregound
         ctx.restore();
     }
 }
@@ -221,7 +221,7 @@ class scientist extends entity {
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack
-        this.slashParticle = null;
+        this.attackParticle = null;
         this.maxHealth = 100;
         this.health = this.maxHealth;
     }
@@ -266,7 +266,7 @@ class scientist extends entity {
         if (this.attackCooldown <= 0) {
             if (distance < range && Math.abs(targetAngle) < 45) {
                 this.attackCooldown = attackSpeed;
-                // this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
+                this.attackParticle = new punch(this.x+(this.w/2)+Math.cos((this.angle-90)* (Math.PI/180.0)), this.y+(this.h/2)+Math.sin((this.angle-90)* (Math.PI/180.0)), this.z+(this.d/2));
                 // new sound("hit", "local", false, this.x, this.y, this.z).play();
             }
         }
@@ -276,10 +276,10 @@ class scientist extends entity {
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         const turningRate = 2;
         
-        if (this.slashParticle) {
-            this.slashParticle.update();
-            if (this.slashParticle.particles.length === 0) {
-                this.slashParticle = null;
+        if (this.attackParticle) {
+            this.attackParticle.update();
+            if (this.attackParticle.particles.length === 0) {
+                this.attackParticle = null;
             }
         }
 
@@ -375,19 +375,19 @@ class scientist extends entity {
     draw(ctx, x, y, z, angle) {
         super.draw(ctx, x, y, z, angle + this.angle);
         ctx.save();
-        ctx.translate(Math.round(x), Math.round(y-z-20)); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
-        ctx.fillRect(-10, 0, 20, 2);// Health bar background
+        ctx.translate(Math.round(x), Math.round(y-z-40)); // Center the player on the canvas
+        ctx.fillStyle = "#2b2b2b";
+        ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
+            ctx.fillStyle = "#1a331d";
         } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
+            ctx.fillStyle = "#387542";
         } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
+            ctx.fillStyle = "#58b86a";
         } else {
-            ctx.fillStyle = "#a9b2a2";
+            ctx.fillStyle = "#7aff95";
         }
-        ctx.fillRect(-10, 0, 20 * (this.health / this.maxHealth), 2);// health bar foregound
+        ctx.fillRect(-10, 5, 20 * (this.health / this.maxHealth), 2);// health bar foregound
         ctx.restore();
     }
 }
@@ -399,7 +399,7 @@ class general extends entity {
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack
-        this.slashParticle = null;
+        this.attackParticle = null;
         this.maxHealth = 100;
         this.health = this.maxHealth;
     }
@@ -444,7 +444,7 @@ class general extends entity {
         if (this.attackCooldown <= 0) {
             if (distance < range && Math.abs(targetAngle) < 45) {
                 this.attackCooldown = attackSpeed;
-                // this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
+                this.attackParticle = new punch(this.x+(this.w/2)+Math.cos((this.angle-90)* (Math.PI/180.0)), this.y+(this.h/2)+Math.sin((this.angle-90)* (Math.PI/180.0)), this.z+(this.d/2));
                 // new sound("hit", "local", false, this.x, this.y, this.z).play();
             }
         }
@@ -454,10 +454,10 @@ class general extends entity {
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         const turningRate = 2;
         
-        if (this.slashParticle) {
-            this.slashParticle.update();
-            if (this.slashParticle.particles.length === 0) {
-                this.slashParticle = null;
+        if (this.attackParticle) {
+            this.attackParticle.update();
+            if (this.attackParticle.particles.length === 0) {
+                this.attackParticle = null;
             }
         }
 
@@ -553,19 +553,19 @@ class general extends entity {
     draw(ctx, x, y, z, angle) {
         super.draw(ctx, x, y, z, angle + this.angle);
         ctx.save();
-        ctx.translate(Math.round(x), Math.round(y-z-20)); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
-        ctx.fillRect(-10, 0, 20, 2);// Health bar background
+        ctx.translate(Math.round(x), Math.round(y-z-40)); // Center the player on the canvas
+        ctx.fillStyle = "#2b2b2b";
+        ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
+            ctx.fillStyle = "#1a331d";
         } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
+            ctx.fillStyle = "#387542";
         } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
+            ctx.fillStyle = "#58b86a";
         } else {
-            ctx.fillStyle = "#a9b2a2";
+            ctx.fillStyle = "#7aff95";
         }
-        ctx.fillRect(-10, 0, 20 * (this.health / this.maxHealth), 2);// health bar foregound
+        ctx.fillRect(-10, 5, 20 * (this.health / this.maxHealth), 2);// health bar foregound
         ctx.restore();
     }
 }
@@ -577,7 +577,7 @@ class mutant extends entity {
         this.ax = 0; this.ay = 0; this.az = 0;
         this.vx = 0; this.vy = 0; this.vz = 0;
         this.attackCooldown = 0; // Cooldown for attack
-        this.slashParticle = null;
+        this.attackParticle = null;
         this.maxHealth = 100;
         this.health = this.maxHealth;
     }
@@ -622,7 +622,7 @@ class mutant extends entity {
         if (this.attackCooldown <= 0) {
             if (distance < range && Math.abs(targetAngle) < 45) {
                 this.attackCooldown = attackSpeed;
-                // this.slashParticle = new slash(this.x, this.y, this.z+1, this.angle-90, -1);
+                this.attackParticle = new punch(this.x+(this.w/2)+Math.cos((this.angle-90)* (Math.PI/180.0)), this.y+(this.h/2)+Math.sin((this.angle-90)* (Math.PI/180.0)), this.z+(this.d/2));
                 // new sound("hit", "local", false, this.x, this.y, this.z).play();
             }
         }
@@ -632,10 +632,10 @@ class mutant extends entity {
         this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
         const turningRate = 2;
         
-        if (this.slashParticle) {
-            this.slashParticle.update();
-            if (this.slashParticle.particles.length === 0) {
-                this.slashParticle = null;
+        if (this.attackParticle) {
+            this.attackParticle.update();
+            if (this.attackParticle.particles.length === 0) {
+                this.attackParticle = null;
             }
         }
 
@@ -731,113 +731,22 @@ class mutant extends entity {
     draw(ctx, x, y, z, angle) {
         super.draw(ctx, x, y, z, angle + this.angle);
         ctx.save();
-        ctx.translate(Math.round(x), Math.round(y-z-20)); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
-        ctx.fillRect(-10, 0, 20, 2);// Health bar background
+        ctx.translate(Math.round(x), Math.round(y-z-40)); // Center the player on the canvas
+        ctx.fillStyle = "#2b2b2b";
+        ctx.fillRect(-10, 5, 20, 2);// Health bar background
         if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
+            ctx.fillStyle = "#1a331d";
         } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
+            ctx.fillStyle = "#387542";
         } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
+            ctx.fillStyle = "#58b86a";
         } else {
-            ctx.fillStyle = "#a9b2a2";
+            ctx.fillStyle = "#7aff95";
         }
-        ctx.fillRect(-10, 0, 20 * (this.health / this.maxHealth), 2);// health bar foregound
+        ctx.fillRect(-10, 5, 20 * (this.health / this.maxHealth), 2);// health bar foregound
         ctx.restore();
     }
-}
-
-
-
-//Archer code, might need if want ranged?
-/*class archer extends entity {
-    constructor(x, y, z) {
-        super("archer", 15, x, y, z, 1, 1, 1.5, 0);
-        this.attackCooldown = 0; // Cooldown for attack
-        this.arrow = null;
-        this.maxHealth = 50;
-        this.health = this.maxHealth;
-    }
-
-    draw(ctx, x, y, z, angle) {
-        super.draw(ctx, x, y, z, angle + this.angle + 180);
-        ctx.save();
-        ctx.translate(Math.round(x), Math.round(y-z-20)); // Center the player on the canvas
-        ctx.fillStyle = "#2e222f";
-        ctx.fillRect(-10, 0, 20, 2);// Health bar background
-        if (this.health/this.maxHealth < 0.25) {
-            ctx.fillStyle = "#993d41";
-        } else if (this.health/this.maxHealth < 0.5) {
-            ctx.fillStyle = "#cd683d";
-        } else if (this.health/this.maxHealth < 0.75) {
-            ctx.fillStyle = "#fbb954";
-        } else {
-            ctx.fillStyle = "#a9b2a2";
-        }
-        ctx.fillRect(-10, 0, 20 * (this.health / this.maxHealth), 2);// health bar foregound
-        ctx.restore();
-    }
-
-    isPointInsideAABB(point, box) {
-        return  point.x > box.x &&
-                point.x < box.x + box.w &&
-                point.y > box.y &&
-                point.y < box.y + box.h &&
-                point.z > box.z &&
-                point.z < box.z + box.d;
-    }
-
-    update(player, world) {
-        this.attackCooldown = Math.max(0, this.attackCooldown - deltaTime);
-        const turningRate = 1;
-
-        const targetAngle = (Math.atan2(player.y - this.y, player.x - this.x) * 180 / Math.PI) + 90;
-        const distance = Math.sqrt((this.x - player.x)**2 + (this.y - player.y)**2);
-        // Normalize angles to -180 to 180 range
-        let currentAngle = this.angle % 360;
-        if (currentAngle > 180) currentAngle -= 360;
-        if (currentAngle < -180) currentAngle += 360;
-        
-        let angleDiff = targetAngle - currentAngle;
-        if (angleDiff > 180) angleDiff -= 360;
-        if (angleDiff < -180) angleDiff += 360;
-        
-        // Smooth rotation
-        if (Math.abs(angleDiff) > 1) {
-            this.angle += Math.sign(angleDiff) * turningRate * deltaTime;
-        }
-
-        this.attack(player);
-
-        if (this.arrow) {
-            this.arrow.update();
-            if (this.arrow.particles.length === 0) {
-                this.arrow = null; // Remove arrow if it's dead
-            }
-        }
-    }
-
-
-    attack(player) {
-        // If player is in range attack it
-        const range = 10;
-        const attackSpeed = 60*3;
-        const damage = -1;
-        if (this.attackCooldown <= 0) {
-            const distance = Math.sqrt((this.x - player.x)**2 + (this.y - player.y)**2);
-            if (distance < range) {
-                this.attackCooldown = attackSpeed;
-                this.arrow = new arrow(this.x, this.y, this.z+1, this.angle-90, damage);
-                var shoot = new sound("shoot", "local", false, this.x, this.y, this.z).setVolume(1, player);
-                shoot.play();
-            }
-        }
-    }
-
-    // Similar methods to knight can be implemented here
-}
-*/
+}   
 
 
 class count extends clone {

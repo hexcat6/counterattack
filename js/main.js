@@ -766,7 +766,7 @@ function update() {
         if (!partical.damage)
             return;
         entities.forEach(entity => {
-            if (entity?.slashParticle?.particalOwnerID == partical.particalOwnerID)
+            if (entity?.attackParticle?.particalOwnerID == partical.particalOwnerID)
                 return;
             // Skip particles from the same owner
             if (particleSystem.isPointInsideAABB(partical, entity)) {

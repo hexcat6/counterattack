@@ -124,7 +124,7 @@ function tri_wave(t) {// triangle wave
 
 class lightning extends particleSystem {
     constructor(sx, sy, sz, ex, ey, ez) {// start(xyz), end(xyz)
-        super("#85deff", 1000, sx, sy, sz, 0, 0, 0, 0, 0, 0, 60);
+        super("#85deff", 1000, sx, sy, sz, 0, 0, 0, 0, 0, 0, 10);
         this.particles = [];
         this.x = sx;
         this.y = sy;
@@ -136,7 +136,7 @@ class lightning extends particleSystem {
                 y: lerp(sy, ey, t) + tri_wave(t),
                 z: lerp(sz, ez, t) + tri_wave(t),
                 colour: Math.random() < 0.5 ? "#85deff" : "#f2f2f2", // Random color for variation
-                lifetime: 60,
+                lifetime: 10,
                 particalOwnerID: this.particalOwnerID,
                 damage: -100,
             });
@@ -158,3 +158,29 @@ class lightning extends particleSystem {
         }
     }
 }
+
+
+class punch extends particleSystem {
+    constructor(x, y, z) {
+        super("#9e9b9e", 20, x, y, z, 0.1, 0.1, 0.1, 0, 0, 0, 60);
+        for (let i = 0; i < this.count; i++) {
+            this.particles[i].damage = -1;
+        }
+    }
+
+    update() {
+        for (let i = 0; i < this.particles.length; i++) {
+            this.particles[i].lifetime -= deltaTime;
+            if (!this.isAlive(this.particles[i])) {
+                this.particles.splice(i, 1);
+            } else {
+                allParticals.push(this.particles[i]);
+            }
+        }
+        this.lifetime -= deltaTime;
+        if (this.lifetime < 0) {
+            particleSystem.del(this.particalOwnerID);
+        }
+    }
+}
+

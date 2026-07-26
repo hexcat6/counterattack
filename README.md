@@ -35,3 +35,9 @@ miniboss 1 (scientist): walk, attack, hurt
 miniboss 2 (marine or general): walk, attack, hurt
 miniboss 3 (mutant clone): walk, attack, hurt
 The count: idle, walk, hurt, attacks
+
+
+enemies attack
+menu/title cards
+upload
+fix anything you can before time out
