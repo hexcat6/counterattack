@@ -670,6 +670,7 @@ function level4Enemies() {
     new clone(28, 9, 1);
 }
 function BossFight() {
+    console.log("bossFight = " + bossFight);
     if (bossFight == false) {
         new count(30, 20, 2);
         bossFight = true;

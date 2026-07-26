@@ -42,8 +42,7 @@
               "RelativeToolTip": "partical.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAHwAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-07-26T15:09:52.288Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-26T15:09:52.288Z"
             },
             {
               "$type": "Document",
@@ -53,7 +52,7 @@
               "RelativeDocumentMoniker": "main.js",
               "ToolTip": "C:\\Users\\someg\\OneDrive\\Documents\\GitHub\\Game-Jam\\gmtk-2026\\js\\main.js",
               "RelativeToolTip": "main.js",
-              "ViewState": "AgIAAMUCAAAAAAAAAAAAwPYCAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALwBAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-24T08:24:00.006Z",
               "EditorCaption": ""
@@ -66,7 +65,7 @@
               "RelativeDocumentMoniker": "player.js",
               "ToolTip": "C:\\Users\\someg\\OneDrive\\Documents\\GitHub\\Game-Jam\\gmtk-2026\\js\\player.js",
               "RelativeToolTip": "player.js",
-              "ViewState": "AgIAAKcAAAAAAAAAAAAAAMoAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-23T10:21:24.977Z",
               "EditorCaption": ""
@@ -81,8 +80,7 @@
               "RelativeToolTip": "entity.js",
               "ViewState": "AgIAACUAAAAAAAAAAAAgwCYAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-07-23T10:19:45.655Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-23T10:19:45.655Z"
             },
             {
               "$type": "Document",
@@ -94,8 +92,7 @@
               "RelativeToolTip": "world.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIBAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-07-24T10:54:28.535Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-24T10:54:28.535Z"
             }
           ]
         }
